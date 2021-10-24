@@ -1,4 +1,4 @@
-## Deploying BeeLogger
+# Deploying BeeLogger using Apache and WSGI
 * The Arduino and the API must be able to communicate via LAN or the internet
 * You can set up a hotspot: https://www.raspberrypi.org/documentation/configuration/wireless/access-point-routed.md
 
