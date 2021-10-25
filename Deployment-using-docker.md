@@ -90,7 +90,7 @@ The Docker-compose deployment may be set up very easily and is thus recommended.
 * paste the following:<br>
 
 docker-compose.yml:
-````
+```
 version: '3.1'
 
 services:
@@ -150,8 +150,8 @@ services:
       mail_user: ""
       mail_pass: ""
       mail_rec: ""
-
 ```
+
 * Change all the `"changeme![number]"` values
   * Values with the same number must be the same across the file
 * Use `docker-compose up -d` to create and start the containers
