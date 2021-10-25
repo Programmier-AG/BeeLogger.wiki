@@ -10,6 +10,25 @@ A call to this route is formated like this:
 Example:
 > /api/data/get/?from=03-08-2004&to=23-01-2020
 
+### Using compressed:
+#### Params: ```from, to, width or amount, compressed```
+* `from, to`: See above
+* `width`: Width of the viewport of the requesting device (for calculating compression)
+* `amount`: May be used instead of `width`. Directly specifies how many datasets to get
+* `compressed`: To specify you want compressed datasets
+
+Example:
+> /api/data/get/?from=03-08-2004&to=23-01-2020&width=2000&compressed
+
+* Will result in roghly 250 values.
+
+<br>
+
+> /api/data/get/?from=03-08-2004&to=23-01-2020&amount=250&compressed
+
+* Will result in roughly 250 values.
+
+
 <br>
 
 ## [GET] /api/data/insert
