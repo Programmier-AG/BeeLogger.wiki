@@ -10,10 +10,9 @@ Continue at "[Setting it up](#Setting-it-up)".
 If there is no image released yet, or you want to change something about BeeLogger that isn't configurable, you may build the image yourself.
 1. If you haven't done already, clone the BeeLogger repository.
 2. cd into the cloned folder
-3. Copy the "example_config.py" to "config.py"  ---- THE IMAGE WILL FAIL OTHERWISE! ----
-4. make your changes now!
-5. use the following command to build the image: `docker build --tag beelogger .` (include the dot!)
-6. grab some coffee as this may take a long time!
+3. Make your changes to the "example_config.py" file or leave it blank if you want to use environment variables (the file will automatically be copied to the container by Docker).
+6. use the following command to build the image: `docker build --tag beelogger .` (include the dot!)
+7. grab some coffee as this may take a long time!
    "hanging" pip wheel builds are likely not errors! Wait at least 5 minutes! Pip will keep you up to date if the build is still running. e.g.:<br> ![Image showing: "Building wheel for numpy (pyproject.toml): still running..."](https://i.imgur.com/JH7agc6.png) <br>This took around 10 minutes.
 8. Ignore pip warnings about running it as root...everything is fine.
 
@@ -24,64 +23,7 @@ Successfully tagged beelogger:latest
 ```
 
 # Setting it up
-## Option 1: Using docker and separate db (Not recommended)
-Use the following command to start the container. Change the options to your liking...
-Because of the many config options, it is recommended that you use an env file, which is also implemented by the command below.
-Create "beelogger-config.env" beforehand!
-
-Env file:
-```
-insert_token="changeme!"
-display_token="changeme!"
-
-correction='{"0"=1}'
-tare='{"0"=0}'
-real_tare='{"0"=0}'
-
-mysql_host=""
-mysql_port="3306"
-mysql_user=""
-mysql_pass=""
-mysql_db=""
-
-pages='{}'
-
-mysql_backup_host=""
-mysql_backup_port="3306"
-mysql_backup_user=""
-mysql_backup_pass=""
-mysql_backup_db=""
-
-backup_host=""
-backup_port="22"
-backup_user=""
-backup_pass=""
-backup_key=""
-backup_dir=""
-
-mail_host=""
-mail_port="465"
-mail_user=""
-mail_pass=""
-mail_rec=""
-```
-
-Run command
-```
-docker run -d \
---restart "unless-stopped" \
--v "/var/beelogger/contact:/app/contact" \
--v "/var/beelogger/backup:/app/backup" \
--v "/var/beelogger/logs:/app/logs" \
--v "/var/beelogger/secrets:/app/secrets" \
--p "2688:8000" \
---env-file "./beelogger-config.env" \
-beelogger
-```
-
-BeeLogger should now be available under port 2688.
-
-## Option 2: Using docker-compose (Recommended)
+## Option 1: Using docker-compose (Recommended)
 The Docker-compose deployment may be set up very easily and is thus recommended.
 
 * Create a folder for the instance; e.g. "/home/beelogger/beelogger-docker"
@@ -151,6 +93,63 @@ services:
       mail_pass: ""
       mail_rec: ""
 ```
+
+## Option 2: Using docker and separate db (Not recommended)
+Use the following command to start the container. Change the options to your liking...
+Because of the many config options, it is recommended that you use an env file, which is also implemented by the command below.
+Create "beelogger-config.env" beforehand!
+
+Env file:
+```
+insert_token="changeme!"
+display_token="changeme!"
+
+correction='{"0"=1}'
+tare='{"0"=0}'
+real_tare='{"0"=0}'
+
+mysql_host=""
+mysql_port="3306"
+mysql_user=""
+mysql_pass=""
+mysql_db=""
+
+pages='{}'
+
+mysql_backup_host=""
+mysql_backup_port="3306"
+mysql_backup_user=""
+mysql_backup_pass=""
+mysql_backup_db=""
+
+backup_host=""
+backup_port="22"
+backup_user=""
+backup_pass=""
+backup_key=""
+backup_dir=""
+
+mail_host=""
+mail_port="465"
+mail_user=""
+mail_pass=""
+mail_rec=""
+```
+
+Run command
+```
+docker run -d \
+--restart "unless-stopped" \
+-v "/var/beelogger/contact:/app/contact" \
+-v "/var/beelogger/backup:/app/backup" \
+-v "/var/beelogger/logs:/app/logs" \
+-v "/var/beelogger/secrets:/app/secrets" \
+-p "2688:8000" \
+--env-file "./beelogger-config.env" \
+beelogger
+```
+
+BeeLogger should now be available under port 2688.
 
 * Change all the `"changeme![number]"` values
   * Values with the same number must be the same across the file
