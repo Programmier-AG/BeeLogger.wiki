@@ -23,6 +23,44 @@ Successfully tagged beelogger:latest
 ```
 
 # Setting it up
+## Create the `.env` file and fill in the data
+```
+telegram_bot_token=
+
+insert_token=
+display_token=
+
+correction={"0": 1}
+tare={"0": 0}
+real_tare={"0": 0}
+
+mysql_host=db
+mysql_port=3306
+mysql_user=root
+mysql_pass=
+mysql_db=beelogger
+
+pages={}
+
+mysql_backup_host=
+mysql_backup_port=3306
+mysql_backup_user=
+mysql_backup_pass=
+mysql_backup_db=
+
+backup_host=
+backup_port=
+backup_user=
+backup_pass=
+backup_key=
+backup_dir=
+
+mail_host=
+mail_port=
+mail_user=
+mail_pass=
+mail_rec=
+```
 ## Option 1: Using docker-compose (Recommended)
 The Docker-compose deployment may be set up very easily and is thus recommended.
 
@@ -33,24 +71,28 @@ The Docker-compose deployment may be set up very easily and is thus recommended.
 
 docker-compose.yml:
 ```
+############################ DON'T CHANGE ANYTHING IN HERE - USE THE .env FILE! ############################
+
 version: '3.1'
 
 services:
   db:
     image: mariadb:10.3
-    restart: "unless-stopped"
+    restart: always
     ports:
       - 3306
     volumes:
       - "./docker_volumes/mariadb:/var/lib/mysql"
     environment:
-      MYSQL_ROOT_PASSWORD: "changeme!1"
+      MYSQL_ROOT_PASSWORD: "${mysql_pass}"
 
   beelogger:
-    image: beelogger
+    image: ghcr.io/programmier-ag/beelogger:latest
+    # Uncomment if you'd like to build the image yourself.
+    # build: .
     depends_on:
       - db
-    restart: "unless-stopped"
+    restart: "no"
     ports:
       - 2688:8000
     volumes:
@@ -59,82 +101,45 @@ services:
       - "./docker_volumes/logs:/app/logs"
       - "./docker_volumes/secrets:/app/secrets"
     environment:
-      insert_token: "changeme!2"
-      display_token: "changeme!3"
+      telegram_bot_token: "${telegram_bot_token}"
 
-      correction: '{"0": 1}'
-      tare: '{"0": 0}'
-      real_tare: '{"0": 0}'
+      insert_token: "${insert_token}"
+      display_token: "${display_token}"
 
-      mysql_host: "db"
-      mysql_port: "3306"
-      mysql_user: "root"
-      mysql_pass: "changeme!1"
-      mysql_db: "beelogger"
+      correction: '${correction}'
+      tare: '${tare}'
+      real_tare: '${real_tare}'
 
-      pages: '{}'
+      mysql_host: "${mysql_host}"
+      mysql_port: "${mysql_port}"
+      mysql_user: "${mysql_user}"
+      mysql_pass: "${mysql_pass}"
+      mysql_db: "${mysql_db}"
 
-      mysql_backup_host: ""
-      mysql_backup_port: "3306"
-      mysql_backup_user: ""
-      mysql_backup_pass: ""
-      mysql_backup_db: ""
+      pages: '${pages}'
 
-      backup_host: ""
-      backup_port: "22"
-      backup_user: ""
-      backup_pass: ""
-      backup_key: ""
-      backup_dir: ""
+      mysql_backup_host: "${mysql_backup_host}"
+      mysql_backup_port: "${mysql_backup_port}"
+      mysql_backup_user: "${mysql_backup_user}"
+      mysql_backup_pass: "${mysql_backup_pass}"
+      mysql_backup_db: "${mysql_backup_db}"
 
-      mail_host: ""
-      mail_port: "465"
-      mail_user: ""
-      mail_pass: ""
-      mail_rec: ""
+      backup_host: "${backup_host}"
+      backup_port: "${backup_port}"
+      backup_user: "${backup_user}"
+      backup_pass: "${backup_pass}"
+      backup_key: "${backup_key}"
+      backup_dir: "${backup_dir}"
+
+      mail_host: "${mail_host}"
+      mail_port: "${mail_port}"
+      mail_user: "${mail_user}"
+      mail_pass: "${mail_pass}"
+      mail_rec: "${mail_rec}"
 ```
 
 ## Option 2: Using docker and separate db (Not recommended)
 Use the following command to start the container. Change the options to your liking...
-Because of the many config options, it is recommended that you use an env file, which is also implemented by the command below.
-Create "beelogger-config.env" beforehand!
-
-Env file:
-```
-insert_token="changeme!"
-display_token="changeme!"
-
-correction='{"0"=1}'
-tare='{"0"=0}'
-real_tare='{"0"=0}'
-
-mysql_host=""
-mysql_port="3306"
-mysql_user=""
-mysql_pass=""
-mysql_db=""
-
-pages='{}'
-
-mysql_backup_host=""
-mysql_backup_port="3306"
-mysql_backup_user=""
-mysql_backup_pass=""
-mysql_backup_db=""
-
-backup_host=""
-backup_port="22"
-backup_user=""
-backup_pass=""
-backup_key=""
-backup_dir=""
-
-mail_host=""
-mail_port="465"
-mail_user=""
-mail_pass=""
-mail_rec=""
-```
 
 Run command
 ```
@@ -145,15 +150,12 @@ docker run -d \
 -v "/var/beelogger/logs:/app/logs" \
 -v "/var/beelogger/secrets:/app/secrets" \
 -p "2688:8000" \
---env-file "./beelogger-config.env" \
+--env-file "./.env" \
 beelogger
 ```
 
-BeeLogger should now be available under port 2688.
-
-* Change all the `"changeme![number]"` values
-  * Values with the same number must be the same across the file
-* Use `docker-compose up -d` to create and start the containers
+## When that's done
+Use `docker-compose up -d` to create and start the containers
 
 BeeLogger should be available under port 2688.
 
