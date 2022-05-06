@@ -1,4 +1,4 @@
-BeeLogger-rewrite © Programmier-AG 2020-2021
+BeeLogger-rewrite © Programmier-AG 2020-2022
 Do not redistribute
 
 All rights reserved
